@@ -16,13 +16,12 @@ export default function ContactPage() {
       />
       <div className="space-y-4 text-sm leading-relaxed text-[var(--ink-soft)] sm:text-[15px]">
         <p>
-          {/* TODO: Insert your real contact email */}
           <strong className="text-[var(--ink)]">Email:</strong>{" "}
           <a
             className="text-[var(--accent)]"
-            href="mailto:TODO-replace-with-your-email@example.com"
+            href="mailto:fujira.studios@gmail.com"
           >
-            TODO-replace-with-your-email@example.com
+            fujira.studios@gmail.com
           </a>
         </p>
         <p>

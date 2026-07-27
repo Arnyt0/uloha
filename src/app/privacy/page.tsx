@@ -22,7 +22,11 @@ export default function PrivacyPage() {
         <p>
           {/* TODO: Legal entity / operator identity */}
           RateSorted is operated by <strong className="text-[var(--ink)]">TODO: your legal name / trading name</strong>.
-          Contact: <strong className="text-[var(--ink)]">TODO: privacy contact email</strong>.
+          Contact:{" "}
+          <a className="text-[var(--accent)]" href="mailto:fujira.studios@gmail.com">
+            fujira.studios@gmail.com
+          </a>
+          .
         </p>
 
         <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--ink)]">

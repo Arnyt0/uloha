@@ -54,7 +54,10 @@ export default function TermsPage() {
         </h2>
         <p>
           {/* TODO: terms contact */}
-          Questions about these terms: TODO-replace-with-your-email@example.com
+          Questions about these terms:{" "}
+          <a className="text-[var(--accent)]" href="mailto:fujira.studios@gmail.com">
+            fujira.studios@gmail.com
+          </a>
         </p>
       </div>
     </div>

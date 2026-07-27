@@ -4,6 +4,7 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import { Faq } from "@/components/calc/Faq";
 import { RelatedTools } from "@/components/calc/RelatedTools";
 import { ContentSection, PageHero } from "@/components/ui/PageChrome";
+import { PageMotion } from "@/components/ui/PageMotion";
 import { TOOL_COMPONENTS } from "@/components/tools/registry";
 import { TOOL_CONTENT } from "@/lib/tool-content";
 import { TOOLS, getTool, relatedTools, type ToolSlug } from "@/lib/tools";
@@ -47,11 +48,12 @@ export default async function ToolPage({ params }: Props) {
       priceCurrency: "EUR",
     },
     description: tool.description,
-    url: `${process.env.NEXT_PUBLIC_SITE_URL || "https://ratesorted.com"}${tool.href}`,
+    url: `${process.env.NEXT_PUBLIC_SITE_URL || "https://uloha-sepia.vercel.app"}${tool.href}`,
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <PageMotion>
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -98,5 +100,6 @@ export default async function ToolPage({ params }: Props) {
         className="mt-12"
       />
     </div>
+    </PageMotion>
   );
 }

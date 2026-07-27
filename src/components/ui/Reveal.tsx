@@ -6,7 +6,8 @@ type RevealProps = {
   children: ReactNode;
   className?: string;
   delayMs?: number;
-  as?: "div" | "li" | "section" | "article";
+  as?: "div" | "li" | "section" | "article" | "header";
+  variant?: "up" | "left" | "right" | "scale" | "blur";
 };
 
 export function Reveal({
@@ -14,6 +15,7 @@ export function Reveal({
   className = "",
   delayMs = 0,
   as: Tag = "div",
+  variant = "up",
 }: RevealProps) {
   const ref = useRef<HTMLElement | null>(null);
   const [visible, setVisible] = useState(false);
@@ -35,7 +37,7 @@ export function Reveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -6% 0px" }
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -45,7 +47,7 @@ export function Reveal({
     <Tag
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       ref={ref as any}
-      className={`reveal ${visible ? "reveal-in" : ""} ${className}`}
+      className={`reveal reveal-${variant} ${visible ? "reveal-in" : ""} ${className}`}
       style={{ transitionDelay: visible ? `${delayMs}ms` : undefined }}
     >
       {children}

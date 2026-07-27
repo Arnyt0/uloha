@@ -25,7 +25,7 @@ const display = Outfit({
   weight: ["500", "600", "700"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ratesorted.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://uloha-sepia.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

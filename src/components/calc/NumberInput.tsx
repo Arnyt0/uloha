@@ -31,7 +31,7 @@ export function NumberInput({
         <span className="text-sm font-medium text-[var(--ink)]">{label}</span>
         {hint ? <span className="text-xs text-[var(--muted)]">{hint}</span> : null}
       </span>
-      <span className="flex items-stretch overflow-hidden rounded-sm border border-[var(--border)] bg-[var(--surface)] focus-within:border-[var(--accent)]">
+      <span className="flex items-stretch overflow-hidden rounded-sm border border-[var(--border)] bg-[var(--surface)] transition focus-within:border-[var(--accent)] focus-within:shadow-[0_0_0_3px_var(--accent-soft)]">
         {prefix ? (
           <span className="flex items-center bg-[var(--surface-muted)] px-3 text-sm text-[var(--muted)]">
             {prefix}
@@ -41,7 +41,7 @@ export function NumberInput({
           id={id}
           type="number"
           inputMode="decimal"
-          className="w-full min-w-0 bg-transparent px-3 py-2.5 text-base text-[var(--ink)] outline-none"
+          className="w-full min-w-0 bg-transparent px-3 py-2.5 text-base text-[var(--ink)] outline-none transition"
           value={Number.isFinite(value) ? value : ""}
           min={min}
           max={max}

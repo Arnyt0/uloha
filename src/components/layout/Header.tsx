@@ -21,7 +21,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-md">
+    <header className="header-slide sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link href="/" className="group flex items-center gap-2.5">
           <LogoMark className="h-8 w-8 text-[var(--ink)] transition group-hover:text-[var(--accent)]" />
@@ -47,7 +47,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative text-sm transition ${
+                className={`nav-link-underline relative text-sm transition ${
                   active
                     ? "font-medium text-[var(--accent)]"
                     : "text-[var(--ink-soft)] hover:text-[var(--ink)]"

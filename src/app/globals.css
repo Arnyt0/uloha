@@ -210,15 +210,145 @@ a {
 
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up {
+  transform: translateY(22px);
+}
+
+.reveal-left {
+  transform: translateX(-24px);
+}
+
+.reveal-right {
+  transform: translateX(24px);
+}
+
+.reveal-scale {
+  transform: scale(0.96);
+}
+
+.reveal-blur {
+  transform: translateY(12px);
+  filter: blur(6px);
 }
 
 .reveal-in {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+  filter: none;
+}
+
+.page-motion {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-motion-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes result-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.result-bump {
+  animation: result-pop 0.32s ease;
+  display: inline-block;
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-panel > p {
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.faq-panel-open {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel-open > p {
+  opacity: 1;
+  transform: none;
+}
+
+.field-input {
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.field-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  background: var(--surface);
+}
+
+.info-pop {
+  animation: rise-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.info-pop-delay {
+  animation-delay: 0.12s;
+}
+
+.contact-form label span {
+  transition: color 0.2s ease;
+}
+
+.contact-form label:focus-within > span:first-child {
+  color: var(--accent);
+}
+
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.nav-link-underline:hover::after {
+  transform: scaleX(1);
+}
+
+.header-slide {
+  animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .tool-tile {
@@ -301,17 +431,25 @@ a {
   .float-badge,
   .icon-draw path,
   .icon-draw circle,
-  .icon-draw rect {
+  .icon-draw rect,
+  .info-pop,
+  .result-bump {
     animation: none !important;
   }
 
-  .reveal {
+  .reveal,
+  .page-motion {
     opacity: 1;
     transform: none;
+    filter: none;
     transition: none;
   }
 
   .tool-tile:hover {
     transform: none;
+  }
+
+  .faq-panel {
+    transition: none;
   }
 }

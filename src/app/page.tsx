@@ -119,7 +119,7 @@ export default function HomePage() {
           </ul>
         </section>
 
-        <Reveal as="section" className="mt-16">
+        <Reveal as="section" className="mt-16" variant="left">
           <div className="grid gap-6 overflow-hidden border border-[var(--border)] bg-[var(--ink)] text-[var(--surface)] md:grid-cols-[1.1fr_0.9fr]">
             <div className="p-6 sm:p-8">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-hot)]">
@@ -132,6 +132,12 @@ export default function HomePage() {
                 Every panel prints the substituted equation under the answer. If a
                 number looks off, you can see which input drove it.
               </p>
+              <Link
+                href="/contact"
+                className="mt-5 inline-flex text-sm font-medium text-[var(--accent-hot)] hover:underline"
+              >
+                Suggest a correction →
+              </Link>
             </div>
             <div className="relative min-h-[180px] border-t border-white/10 md:border-l md:border-t-0">
               <div className="absolute inset-0 opacity-40">

@@ -38,10 +38,10 @@ export function Faq({ items, title = "FAQ" }: { items: FaqItem[]; title?: string
           const isOpen = open === i;
           const panelId = `${baseId}-panel-${i}`;
           return (
-            <div key={item.question}>
+            <div key={item.question} className="faq-item">
               <button
                 type="button"
-                className="flex w-full items-start justify-between gap-4 py-4 text-left"
+                className="flex w-full items-start justify-between gap-4 py-4 text-left transition-colors hover:text-[var(--accent)]"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen ? null : i)}
@@ -49,18 +49,23 @@ export function Faq({ items, title = "FAQ" }: { items: FaqItem[]; title?: string
                 <span className="text-sm font-medium text-[var(--ink)] sm:text-base">
                   {item.question}
                 </span>
-                <span className="mt-0.5 text-[var(--muted)]" aria-hidden>
-                  {isOpen ? "−" : "+"}
+                <span
+                  className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center border border-[var(--border)] text-sm text-[var(--muted)] transition-transform ${
+                    isOpen ? "rotate-45 border-[var(--accent)] text-[var(--accent)]" : ""
+                  }`}
+                  aria-hidden
+                >
+                  +
                 </span>
               </button>
-              {isOpen ? (
-                <p
-                  id={panelId}
-                  className="pb-4 text-sm leading-relaxed text-[var(--ink-soft)]"
-                >
+              <div
+                id={panelId}
+                className={`faq-panel ${isOpen ? "faq-panel-open" : ""}`}
+              >
+                <p className="pb-4 text-sm leading-relaxed text-[var(--ink-soft)]">
                   {item.answer}
                 </p>
-              ) : null}
+              </div>
             </div>
           );
         })}

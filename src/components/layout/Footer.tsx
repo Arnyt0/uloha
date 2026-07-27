@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LogoMark, ToolIcon } from "@/components/icons/ToolIcons";
+import { SITE_OPERATOR } from "@/lib/site";
 import { SITE_NAME, TOOLS } from "@/lib/tools";
 
 export function Footer() {
@@ -16,6 +17,16 @@ export function Footer() {
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">
             Calculators for freelancers and contractors. Every result shows the
             formula used — estimates only, not financial advice.
+          </p>
+          <p className="mt-4 text-sm text-white/70">
+            {SITE_OPERATOR.tradingName}
+            <br />
+            <a
+              href={SITE_OPERATOR.mailto}
+              className="text-[var(--accent-hot)] hover:underline"
+            >
+              {SITE_OPERATOR.email}
+            </a>
           </p>
         </div>
         <div>
@@ -63,8 +74,8 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <p className="mx-auto max-w-6xl px-4 py-4 text-xs text-white/45 sm:px-6">
-          © {new Date().getFullYear()} {SITE_NAME}. Estimates only — not tax,
-          legal or financial advice.
+          © {new Date().getFullYear()} {SITE_NAME} · {SITE_OPERATOR.tradingName}.
+          Estimates only — not tax, legal or financial advice.
         </p>
       </div>
     </footer>

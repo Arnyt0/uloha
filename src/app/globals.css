@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f3f1eb;
+  --surface: #fffcf7;
+  --surface-muted: #ebe6dc;
+  --ink: #1c241c;
+  --ink-soft: #3d4a3d;
+  --muted: #6b7468;
+  --border: #d5d0c4;
+  --accent: #1f6b4a;
+  --accent-soft: #d8ebe2;
+  --danger: #9b2c2c;
+  --hero-wash: radial-gradient(
+      1200px 500px at 10% -10%,
+      rgba(31, 107, 74, 0.14),
+      transparent 55%
+    ),
+    radial-gradient(
+      900px 420px at 90% 0%,
+      rgba(28, 36, 28, 0.08),
+      transparent 50%
+    ),
+    linear-gradient(180deg, #e7efe8 0%, #f3f1eb 42%, #f3f1eb 100%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--ink);
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.prose-blog h2 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+}
+
+.prose-blog h3 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+}
+
+.prose-blog p,
+.prose-blog ul,
+.prose-blog ol {
+  margin-bottom: 1rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.prose-blog ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.prose-blog ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+
+.prose-blog li {
+  margin-bottom: 0.35rem;
+}
+
+.prose-blog strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.prose-blog a {
+  color: var(--accent);
+}
+
+.prose-blog code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.9em;
+  background: var(--surface-muted);
+  padding: 0.1em 0.35em;
+  border-radius: 2px;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rule-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.55s ease-out both;
+}
+
+.animate-rise-delay {
+  animation: rise-in 0.65s ease-out 0.12s both;
+}
+
+.animate-rule {
+  transform-origin: left;
+  animation: rule-draw 0.7s ease-out 0.2s both;
+}

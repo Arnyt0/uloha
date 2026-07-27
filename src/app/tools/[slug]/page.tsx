@@ -60,6 +60,7 @@ export default async function ToolPage({ params }: Props) {
         eyebrow="Calculator"
         title={tool.name}
         description={tool.description}
+        toolSlug={typedSlug}
       />
 
       <Calculator />

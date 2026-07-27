@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ToolIcon } from "@/components/icons/ToolIcons";
 import type { ToolMeta } from "@/lib/tools";
 
 export function RelatedTools({ tools }: { tools: ToolMeta[] }) {
@@ -12,14 +13,20 @@ export function RelatedTools({ tools }: { tools: ToolMeta[] }) {
           <li key={tool.slug}>
             <Link
               href={tool.href}
-              className="block h-full border border-[var(--border)] bg-[var(--surface)] p-4 transition hover:border-[var(--accent)] hover:bg-[var(--surface-muted)]"
+              className="tool-tile group flex h-full gap-3 border border-[var(--border)] bg-[var(--surface)] p-4"
             >
-              <p className="text-sm font-semibold text-[var(--ink)]">
-                {tool.shortName}
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--ink-soft)]">
-                {tool.description}
-              </p>
+              <ToolIcon
+                slug={tool.slug}
+                className="tool-icon h-9 w-9 shrink-0 text-[var(--ink)]"
+              />
+              <span>
+                <span className="block text-sm font-semibold text-[var(--ink)] group-hover:text-[var(--accent)]">
+                  {tool.shortName}
+                </span>
+                <span className="mt-1 block text-xs leading-relaxed text-[var(--ink-soft)]">
+                  {tool.description}
+                </span>
+              </span>
             </Link>
           </li>
         ))}
